@@ -968,57 +968,73 @@
   }
 }
 
-/* v5.25.0 — importes separados: una fila flexible en escritorio,
-   dos líneas en móvil. Solo tarjetas horizontales del catálogo. */
+/* v5.26.0 — adaptación al ancho real del panel, en cualquier dispositivo.
+   El separador ocupa 16px; importes-adaptables.js mide cada par completo. */
 #cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes {
-  display:flex !important; flex-direction:row !important; align-items:baseline !important;
-  flex-wrap:wrap !important; justify-content:flex-start !important;
-  gap:4px 8px !important; width:100% !important; min-width:0 !important;
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:baseline !important;
+  justify-content:flex-start !important;
+  gap:0 !important;
+  width:100% !important;
+  min-width:0 !important;
 }
 #cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes > .hc16-panel-dato {
-  display:inline-flex !important; flex:0 1 auto !important; min-width:0 !important;
-  width:auto !important; white-space:nowrap !important; align-items:baseline !important;
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  white-space:nowrap !important;
+  align-items:baseline !important;
 }
 #cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes > .hc16-panel-dato + .hc16-panel-dato::before {
-  content:"|" !important; display:inline-block !important; flex:0 0 auto !important;
-  color:#b5bec8 !important; font-weight:400 !important;
-  margin:0 7px !important;
+  content:"|" !important;
+  display:inline-block !important;
+  flex:0 0 16px !important;
+  width:16px !important;
+  box-sizing:border-box !important;
+  text-align:center !important;
+  color:#b5bec8 !important;
+  font-weight:400 !important;
+  margin:0 !important;
+  padding:0 !important;
 }
 #cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes .hc16-panel-textos {
-  width:auto !important; min-width:0 !important; white-space:nowrap !important;
-  gap:3px !important;
+  display:inline-flex !important;
+  width:auto !important;
+  min-width:0 !important;
+  flex-wrap:nowrap !important;
+  white-space:nowrap !important;
+  gap:0 4px !important;
 }
 #cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes .hc16-panel-rotulo {
   white-space:nowrap !important;
 }
+#cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes[data-importes-apilados="true"] {
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  gap:4px !important;
+}
+#cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes[data-importes-apilados="true"] > .hc16-panel-dato {
+  width:100% !important;
+  max-width:100% !important;
+}
+#cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes[data-importes-apilados="true"] .hc16-panel-textos {
+  max-width:100% !important;
+  flex-wrap:wrap !important;
+  white-space:normal !important;
+}
+#cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes[data-importes-apilados="true"] .hc16-panel-rotulo {
+  white-space:normal !important;
+}
+#cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes[data-importes-apilados="true"] > .hc16-panel-dato + .hc16-panel-dato::before {
+  content:none !important;
+  display:none !important;
+}
 @media(max-width:759px) {
-  #cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes {
-    flex-direction:column !important;
-    align-items:flex-start !important;
-    gap:4px !important;
-  }
-  #cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes > .hc16-panel-dato {
-    flex:0 0 auto !important;
-    width:100% !important;
-    max-width:100% !important;
-    white-space:normal !important;
-  }
-  #cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes .hc16-panel-textos {
-    width:100% !important;
-    flex-wrap:wrap !important;
-    white-space:normal !important;
-    gap:0 4px !important;
-  }
-  #cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes .hc16-panel-rotulo {
-    white-space:normal !important;
-  }
   #cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes .hc16-panel-rotulo,
   #cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes .hc16-panel-textos strong {
     font-size:10px !important;
-  }
-  #cupones > article.cupon.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-panel-importes > .hc16-panel-dato + .hc16-panel-dato::before {
-    content:none !important;
-    display:none !important;
-    margin:0 !important;
   }
 }

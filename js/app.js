@@ -1,3 +1,4 @@
+import { observarImportes } from './importes-adaptables.js';
 import { aplicarMarcaAguaCupon } from './marca-agua-cupon.js';
 import { aplicarInsigniaMeliPlus } from './cupon-meli-plus.js';
 const cuponesContainer = document.querySelector("#cupones");
@@ -1592,6 +1593,7 @@ function aplicarEstructuraEditorialV41(articulo) {
   articulo.append(encabezado, cuerpo, pieCompacto);
   valor.remove();
   articulo.classList.add("hc24-horizontal");
+  observarImportes(panelImportes);
 }
 
 function crearTarjeta(cupon, estadosDestacados = [], indice = 0) {
