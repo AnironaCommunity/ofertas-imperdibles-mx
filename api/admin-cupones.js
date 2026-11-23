@@ -276,7 +276,7 @@ export default async function handler(request, response) {
         codigo: cleanText(request.body?.codigo),
         compra_minima: cleanText(request.body?.compra_minima),
         ahorro_maximo: cleanText(request.body?.ahorro_maximo),
-        detalle_bancario: cleanText(request.body?.detalle_bancario).slice(0, 120),
+        detalle_bancario: cleanText(request.body?.detalle_bancario),
         considerar_compartir:
           normalizeCategory(request.body?.categoria) === "exclusivo" &&
           request.body?.considerar_compartir === true,
