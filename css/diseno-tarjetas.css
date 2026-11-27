@@ -1,0 +1,19 @@
+/* Sin diseño publicado, estas reglas no se activan: se conserva el CSS original. */
+html[data-diseno-tarjetas="activo"] #cupones.cupones-grid-compacta {gap:var(--dt-separacion) !important;}
+html[data-diseno-tarjetas="activo"] #cupones > article.cupon.cupon-horizontal-v16.cupon-editorial-v41.hc24-horizontal {
+  border-radius:var(--dt-radio) !important;
+  padding:var(--dt-espacioY) var(--dt-espacioX) !important;
+  background-color:var(--dt-fondo) !important;
+  border-color:var(--dt-borde) !important;
+  box-shadow:0 2px 10px rgba(20,30,50,var(--dt-sombra)) !important;
+}
+html[data-diseno-tarjetas="activo"] #cupones > article.cupon.cupon-horizontal-v16.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-descuento {
+  font-size:var(--dt-descuento) !important;
+}
+html[data-diseno-tarjetas="activo"] #cupones > article.cupon.cupon-horizontal-v16.cupon-editorial-v41.hc24-horizontal .hc24-textos > .hc16-detalle {
+  font-size:var(--dt-descripcion) !important;
+  color:var(--dt-texto) !important;
+}
+html[data-diseno-tarjetas="activo"] #cupones > article.cupon.cupon-horizontal-v16.cupon-editorial-v41.hc24-horizontal .hc24-pie .boton-canjear {
+  border-radius:var(--dt-botonRadio) !important;
+}
