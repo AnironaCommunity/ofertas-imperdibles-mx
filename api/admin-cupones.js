@@ -1,3 +1,4 @@
+import { generarDetalleCupon } from '../lib/detalle-cupon.js';
 function authorized(request) {
   return Boolean(process.env.ADMIN_PASSWORD) &&
     String(request.headers["x-admin-password"] || "") ===
@@ -276,7 +277,7 @@ export default async function handler(request, response) {
         codigo: cleanText(request.body?.codigo),
         compra_minima: cleanText(request.body?.compra_minima),
         ahorro_maximo: cleanText(request.body?.ahorro_maximo),
-        detalle_bancario: cleanText(request.body?.detalle_bancario),
+        detalle_bancario: cleanText(request.body?.detalle_bancario) || generarDetalleCupon(request.body),
         considerar_compartir:
           normalizeCategory(request.body?.categoria) === "exclusivo" &&
           request.body?.considerar_compartir === true,

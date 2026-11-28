@@ -1,3 +1,4 @@
+import { generarDetalleCupon, actualizarDetalleAutomatico } from '../lib/detalle-cupon.js';
 import { aplicarFondo } from '../js/fondo-cupones.js';
 import { normalizarFondo } from '../lib/fondo-cupones.js';
 const LOGO_CUPON_TIENDA_PREDETERMINADO = "/img/logo-cupon-tienda-predeterminado.jpg";
@@ -66,6 +67,7 @@ const couponSaving = document.querySelector("#coupon-saving");
 const couponCategory = document.querySelector("#coupon-category");
 const couponBank = document.querySelector("#coupon-bank");
 const couponBankWrapper = document.querySelector("#coupon-bank-wrapper");
+let detalleAutomaticoAnterior = '';
 const couponBankDetail = document.querySelector("#coupon-bank-detail");
 const couponBankDetailWrapper = document.querySelector("#coupon-bank-detail-wrapper");
 const couponBankDetailLabel = document.querySelector("#coupon-bank-detail-label");
@@ -547,6 +549,7 @@ function couponAutomaticStatus(coupon) {
 
 function resetCouponForm() {
   couponForm.reset();
+  detalleAutomaticoAnterior = "";
   couponId.value = "";
   couponCategory.value = "tienda";
   if (couponBank) couponBank.value = "";
@@ -577,7 +580,8 @@ function editCoupon(coupon) {
   couponCode.value = coupon.codigo || "";
   couponMinimum.value = coupon.compra_minima || "";
   couponSaving.value = coupon.ahorro_maximo || "";
-  if (couponBankDetail) couponBankDetail.value = coupon.detalle_bancario || "";
+  if (couponBankDetail) couponBankDetail.value = coupon.detalle_bancario || generarDetalleCupon(coupon);
+  detalleAutomaticoAnterior = generarDetalleCupon(coupon);
   couponCategory.value = ["tienda", "exclusivo", "bancarios"].includes(coupon.categoria)
     ? coupon.categoria
     : "tienda";
@@ -1942,6 +1946,7 @@ async function saveCoupon(event) {
   setMessage(couponFormMessage, "Guardando cupón...");
 
   try {
+    actualizarDetalleDelFormulario();
     const imageUrl = couponCategory.value === "bancarios" && couponBank?.value
       ? couponBank.value
       : await uploadCouponImage();
@@ -4224,8 +4229,8 @@ function actualizarSelectorBanco() {
     couponBankDetailHelp.textContent = esBancario
       ? "Este texto aparecerá debajo del porcentaje en la tarjeta bancaria."
       : esTienda
-        ? "Este texto aparecerá debajo del monto del cupón. Si queda vacío, no se mostrará ninguna leyenda."
-        : "Este texto aparecerá debajo del monto del cupón exclusivo. Si queda vacío, no se mostrará ninguna leyenda.";
+        ? "Este texto aparecerá debajo del monto del cupón. Si queda vacío, se generará con el descuento y los importes."
+        : "Este texto aparecerá debajo del monto del cupón exclusivo. Si queda vacío, se generará con el descuento y los importes.";
   }
 
   if (couponBankDetail) {
@@ -4583,3 +4588,12 @@ couponBankExtraRemove?.addEventListener("click", () => {
     finally { campo('guardar').disabled = false; }
   });
 }
+
+function actualizarDetalleDelFormulario(forzar=false) {
+  if(!couponBankDetail)return;
+  const nuevo=generarDetalleCupon({titulo:couponTitle.value,compra_minima:couponMinimum.value,ahorro_maximo:couponSaving.value});
+  couponBankDetail.value=forzar?nuevo:actualizarDetalleAutomatico(couponBankDetail.value,detalleAutomaticoAnterior,nuevo);
+  detalleAutomaticoAnterior=nuevo;
+}
+[couponTitle,couponMinimum,couponSaving].forEach(input=>input?.addEventListener('input',()=>actualizarDetalleDelFormulario()));
+document.querySelector('#coupon-detail-auto')?.addEventListener('click',()=>actualizarDetalleDelFormulario(true));
