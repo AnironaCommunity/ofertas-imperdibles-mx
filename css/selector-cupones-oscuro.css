@@ -1,6 +1,6 @@
 /* V81.59 — Selector independiente de estilos heredados de la navegación inferior */
 .selector-cupones-menu.selector-cupones-oscuro {
-  --selector-columnas: 5;
+  --selector-columnas: 4;
   box-sizing: border-box !important;
   display: grid !important;
   grid-template-columns: repeat(var(--selector-columnas), minmax(0, 1fr)) !important;
@@ -27,8 +27,7 @@
   overflow: visible !important;
 }
 
-/* Todos, Tienda, Bancarios y Anirona son siempre visibles. */
-.selector-cupones-menu > #tab-todos,
+/* Tienda, Bancario, Exclusivo y Anirona son siempre visibles. */
 .selector-cupones-menu > #tab-tienda,
 .selector-cupones-menu > #tab-bancarios,
 .selector-cupones-menu > #tab-anirona {
@@ -299,7 +298,7 @@ body.hay-cupones-visibles #separador-fin-cupones { display: block !important; }
 }
 @media (max-width: 600px) {
   .selector-cupones-menu.selector-cupones-oscuro {
-    --selector-columnas: 5;
+    --selector-columnas: 4;
   }
   .selector-cupones-menu > .tab-inferior,
   .selector-cupones-menu > .tab-inferior:hover,
@@ -347,9 +346,9 @@ body.hay-cupones-visibles #separador-fin-cupones { display: block !important; }
   overflow-x: hidden !important;
 }
 .selector-cupones-menu.selector-cupones-oscuro > .tab-inferior {
-  flex: 1 1 20% !important;
-  width: 20% !important;
-  max-width: 20% !important;
+  flex: 1 1 25% !important;
+  width: 25% !important;
+  max-width: 25% !important;
   min-width: 0 !important;
 }
 .selector-cupones-menu.selector-cupones-oscuro .tab-textos,
@@ -360,9 +359,9 @@ body.hay-cupones-visibles #separador-fin-cupones { display: block !important; }
 }
 @media (max-width: 600px) {
   .selector-cupones-menu.selector-cupones-oscuro > .tab-inferior {
-    flex-basis: 20% !important;
-    width: 20% !important;
-    max-width: 20% !important;
+    flex-basis: 25% !important;
+    width: 25% !important;
+    max-width: 25% !important;
     padding-left: 0 !important;
     padding-right: 0 !important;
   }
@@ -372,11 +371,11 @@ body.hay-cupones-visibles #separador-fin-cupones { display: block !important; }
   }
 }
 
-/* Paquete 4.3 — corrección definitiva: 5 accesos siempre en una sola fila. */
+/* Paquete 4.3 — corrección definitiva: 4 accesos siempre en una sola fila. */
 .selector-cupones-menu.selector-cupones-oscuro {
-  --selector-columnas: 5 !important;
+  --selector-columnas: 4 !important;
   display: grid !important;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   grid-template-rows: 1fr !important;
   grid-auto-flow: column !important;
   grid-auto-columns: minmax(0, 1fr) !important;
@@ -392,15 +391,14 @@ body.hay-cupones-visibles #separador-fin-cupones { display: block !important; }
   min-width: 0 !important;
   flex: none !important;
 }
-.selector-cupones-menu.selector-cupones-oscuro > #tab-todos { grid-column: 1 !important; }
-.selector-cupones-menu.selector-cupones-oscuro > #tab-tienda { grid-column: 2 !important; }
-.selector-cupones-menu.selector-cupones-oscuro > #tab-bancarios { grid-column: 3 !important; }
-.selector-cupones-menu.selector-cupones-oscuro > #tab-exclusivo { grid-column: 4 !important; }
-.selector-cupones-menu.selector-cupones-oscuro > #tab-anirona { grid-column: 5 !important; }
+.selector-cupones-menu.selector-cupones-oscuro > #tab-tienda { grid-column: 1 !important; }
+.selector-cupones-menu.selector-cupones-oscuro > #tab-bancarios { grid-column: 2 !important; }
+.selector-cupones-menu.selector-cupones-oscuro > #tab-exclusivo { grid-column: 3 !important; }
+.selector-cupones-menu.selector-cupones-oscuro > #tab-anirona { grid-column: 4 !important; }
 
 @media (max-width: 600px) {
   .selector-cupones-menu.selector-cupones-oscuro {
-    grid-template-columns: repeat(5, 20%) !important;
+    grid-template-columns: repeat(4, 25%) !important;
   }
   .selector-cupones-menu.selector-cupones-oscuro .tab-etiqueta-principal {
     font-size: clamp(7.4px, 2.25vw, 9px) !important;

@@ -28,7 +28,6 @@ const modalContinuar = document.querySelector("#modal-continuar");
 const modalCancelar = document.querySelector("#modal-cancelar");
 
 
-const tabTodos = document.querySelector("#tab-todos");
 const tabTienda = document.querySelector("#tab-tienda");
 const tabBancarios = document.querySelector("#tab-bancarios");
 const tabExclusivo = document.querySelector("#tab-exclusivo");
@@ -41,9 +40,6 @@ const barraInferiorMas = document.querySelector("#barra-inferior-mas");
 const botonesMenuOfertas = document.querySelectorAll(".menu-ofertas [data-vista]");
 const botonComunidadAnirona = document.querySelector("#boton-anirona-hero[data-vista]");
 const menuOfertas = document.querySelector(".menu-ofertas");
-const contadorCuponesTodos = document.querySelector(
-  "#contador-cupones-todos"
-);
 const contadorCuponesTienda = document.querySelector(
   "#contador-cupones-tienda"
 );
@@ -176,7 +172,7 @@ let cargando = false;
 let redireccionEnProceso = false;
 let temporizadorRedireccion = null;
 const SEGUNDOS_REDIRECCION_AUTOMATICA = 1;
-let categoriaActiva = "todos";
+let categoriaActiva = "tienda";
 let vistaActiva = "cupones";
 let todosLosCupones = [];
 let firmaUltimosCupones = "";
@@ -185,10 +181,6 @@ let temporizadorEstados = null;
 let temporizadorPrioridadNuevo = null;
 
 const SECCIONES_URL = {
-  todos: {
-    vista: "cupones",
-    categoria: "todos",
-  },
   tienda: {
     vista: "cupones",
     categoria: "tienda",
@@ -213,7 +205,6 @@ const SECCIONES_URL = {
 };
 
 const TITULOS_SECCION = {
-  todos: "Cupones de Mercado Libre | Ofertas Imperdibles MX",
   tienda: "Cupones Tienda | Ofertas Imperdibles MX",
   bancarios: "Cupones Bancarios | Ofertas Imperdibles MX",
   exclusivo: "Cupones Exclusivos | Ofertas Imperdibles MX",
@@ -261,12 +252,6 @@ async function cargarVisitasResumen() {
 
 function actualizarContadoresSecciones() {
   actualizarResumenCupones();
-  const cantidadTodos = todosLosCupones.filter(
-    (cupon) =>
-      cupon.activo !== false &&
-      couponTimeState(cupon).state !== "finalizado"
-  ).length;
-
   const cantidadTienda = todosLosCupones.filter(
     (cupon) =>
       cupon.activo !== false &&
@@ -323,11 +308,6 @@ function actualizarContadoresSecciones() {
   ).length;
 
   mostrarCantidadSeccion(
-    contadorCuponesTodos,
-    cantidadTodos,
-    "cupón"
-  );
-  mostrarCantidadSeccion(
     contadorCuponesTienda,
     cantidadTienda,
     "cupón"
@@ -373,20 +353,21 @@ const VISTA_A_SECCION_URL = {
 function obtenerSeccionDesdeUrl() {
   const parametros = new URLSearchParams(window.location.search);
   const sorteo = String(parametros.get("sorteo") || "").toLowerCase().trim();
-  const seccion = String(parametros.get("seccion") || "").toLowerCase().trim();
+  const valor = String(parametros.get("seccion") || "").toLowerCase().trim();
+  const seccion = ({bancario:"bancarios",exclusivos:"exclusivo",comunidad_anirona:"anirona"})[valor] || valor;
 
   if (sorteo === "registro") return "anirona";
-  // La URL principal sin parámetros corresponde a Todos.
-  return SECCIONES_URL[seccion] ? seccion : "todos";
+  // Tienda es el inicio. Los enlaces antiguos a Todos también llegan a Tienda.
+  return Object.hasOwn(SECCIONES_URL, seccion) ? seccion : "tienda";
 }
 
 function actualizarUrlSeccion(seccion, modo = "push") {
-  if (!SECCIONES_URL[seccion]) return;
+  if (!Object.hasOwn(SECCIONES_URL, seccion)) return;
 
   const url = new URL(window.location.href);
 
-  // "Todos" usa la URL principal que ya se comparte públicamente.
-  if (seccion === "todos") {
+  // Tienda usa la URL principal que ya se comparte públicamente.
+  if (seccion === "tienda") {
     url.searchParams.delete("seccion");
   } else {
     url.searchParams.set("seccion", seccion);
@@ -458,25 +439,19 @@ function actualizarBarraNavegacionInferior() {
 
 function actualizarNavegacionPrincipal(seccion) {
   const mapa = {
-    todos: tabTodos,
     tienda: tabTienda,
     bancarios: tabBancarios,
     exclusivo: tabExclusivo,
     comunidad_anirona: tabAnirona,
   };
 
-  [tabTodos, tabTienda, tabBancarios, tabExclusivo, tabAnirona].forEach((boton) => {
+  [tabTienda, tabBancarios, tabExclusivo, tabAnirona].forEach((boton) => {
     if (!boton) return;
     const activo = boton === mapa[seccion];
     boton.classList.toggle("activo", activo);
     boton.setAttribute("aria-pressed", String(activo));
   });
 }
-
-tabTodos?.addEventListener("click", () => {
-  cambiarCategoria("todos", { actualizarHistorial: true });
-  actualizarNavegacionPrincipal("todos");
-});
 
 tabTienda.addEventListener("click", () => {
   cambiarCategoria("tienda", { actualizarHistorial: true });
@@ -502,7 +477,7 @@ tabAnirona?.addEventListener("click", () => {
 });
 
 barraInferiorCupones?.addEventListener("click", () => {
-  cambiarCategoria("todos", {
+  cambiarCategoria("tienda", {
     actualizarHistorial: true,
     desplazamiento: "smooth",
   });
@@ -547,7 +522,7 @@ barraInferiorOfertazo?.addEventListener("click", abrirOfertazoDesdeCupon);
    Deslizar a la izquierda avanza; a la derecha regresa.
    Solo reconoce un gesto horizontal claro para no interferir con el scroll vertical. */
 function categoriasCuponDisponibles() {
-  const categorias = ["todos", "tienda", "bancarios"];
+  const categorias = ["tienda", "bancarios"];
 
   if (tabExclusivo && !tabExclusivo.hidden) {
     categorias.push("exclusivo");
@@ -728,17 +703,14 @@ function cambiarVista(
     botonComunidadAnirona.setAttribute("aria-pressed", String(comunidadActiva));
   }
 
-  const todosActivos = mostrarCupones && categoriaActiva === "todos";
   const tiendaActiva = mostrarCupones && categoriaActiva === "tienda";
   const bancariosActivos = mostrarCupones && categoriaActiva === "bancarios";
   const exclusivoActivo = mostrarCupones && categoriaActiva === "exclusivo";
   const anironaActiva = vista === "comunidad_anirona";
-  tabTodos?.classList.toggle("activo", todosActivos);
   tabTienda.classList.toggle("activo", tiendaActiva);
   tabBancarios.classList.toggle("activo", bancariosActivos);
   tabExclusivo?.classList.toggle("activo", exclusivoActivo);
   tabAnirona?.classList.toggle("activo", anironaActiva);
-  tabTodos?.setAttribute("aria-pressed", String(todosActivos));
   tabTienda.setAttribute("aria-pressed", String(tiendaActiva));
   tabBancarios.setAttribute("aria-pressed", String(bancariosActivos));
   tabExclusivo?.setAttribute("aria-pressed", String(exclusivoActivo));
@@ -1814,7 +1786,7 @@ function crearTarjetaBancaria(cupon, estadosDestacados = []) {
 }
 
 function normalizarCategoria(cupon) {
-  const categoria = String(cupon.categoria || "tienda").toLowerCase();
+  const categoria = String(cupon.categoria || "tienda").toLowerCase().trim();
 
   if (categoria === "bancario" || categoria === "bancarios") return "bancarios";
   if (categoria === "exclusivo" || categoria === "exclusivos") return "exclusivo";
@@ -2355,6 +2327,7 @@ function cambiarCategoria(
     conservarPosicion = true,
   } = {}
 ) {
+  categoria = ["tienda", "bancarios", "exclusivo"].includes(categoria) ? categoria : "tienda";
   const scrollAntesDeCambiarCategoria = window.scrollY;
   categoriaActiva = categoria;
 
@@ -2364,30 +2337,27 @@ function cambiarCategoria(
     moverAlInicio: false,
   });
 
-  const esTodos = categoria === "todos";
   const esTienda = categoria === "tienda";
   const esBancarios = categoria === "bancarios";
   const esExclusivo = categoria === "exclusivo";
 
-  tabTodos?.classList.toggle("activo", esTodos);
   tabTienda.classList.toggle("activo", esTienda);
   tabBancarios.classList.toggle("activo", esBancarios);
   tabExclusivo?.classList.toggle("activo", esExclusivo);
   tabAnirona?.classList.remove("activo");
 
-  tabTodos?.setAttribute("aria-pressed", String(esTodos));
   tabTienda.setAttribute("aria-pressed", String(esTienda));
   tabBancarios.setAttribute("aria-pressed", String(esBancarios));
   tabExclusivo?.setAttribute("aria-pressed", String(esExclusivo));
   tabAnirona?.setAttribute("aria-pressed", "false");
   actualizarNavegacionPrincipal(
-    esTodos ? "todos" : esTienda ? "tienda" : esBancarios ? "bancarios" : "exclusivo"
+    categoria
   );
 
   renderizarCategoria();
 
   // Mantiene exactamente la posición vertical del usuario al navegar entre
-  // Todos / Tienda / Bancarios / Exclusivo. Se restaura tras el layout final.
+  // Tienda / Bancario / Exclusivo. Se restaura tras el layout final.
   if (conservarPosicion) {
     requestAnimationFrame(() => {
       window.scrollTo({
@@ -2693,11 +2663,11 @@ function renderizarCategoria() {
     .sort(ordenarCupones);
 
   const mostrarTienda =
-    categoriaActiva === "todos" || categoriaActiva === "tienda";
+    categoriaActiva === "tienda";
   const mostrarExclusivos =
-    categoriaActiva === "todos" || categoriaActiva === "exclusivo";
+    categoriaActiva === "exclusivo";
   const mostrarBancarios =
-    categoriaActiva === "todos" || categoriaActiva === "bancarios";
+    categoriaActiva === "bancarios";
 
   if (cuponesContainer) cuponesContainer.hidden = false;
 
@@ -2775,35 +2745,6 @@ function renderizarCategoria() {
 
   // Paquete 4.1: la muesca usa exactamente el fondo renderizado de la sección.
   sincronizarFondoMuescas();
-
-  // En "Todos", un cupón Nuevo también tiene prioridad GLOBAL durante su primera hora,
-  // aunque pertenezca a Tienda, Exclusivo o Bancarios. Al terminar esa hora recupera
-  // automáticamente su posición natural dentro de su categoría y por popularidad.
-  if (categoriaActiva === "todos" && cuponesContainer) {
-    const tarjetas = Array.from(cuponesContainer.children);
-    const mapaCupones = new Map(
-      todosLosCupones.map((cupon) => [String(cupon.id), cupon])
-    );
-
-    tarjetas
-      .sort((tarjetaA, tarjetaB) => {
-        const cuponA = mapaCupones.get(String(tarjetaA.dataset.id || ""));
-        const cuponB = mapaCupones.get(String(tarjetaB.dataset.id || ""));
-        if (!cuponA || !cuponB) return 0;
-
-        const agotadoA = cuponA.agotado === true ? 1 : 0;
-        const agotadoB = cuponB.agotado === true ? 1 : 0;
-        if (agotadoA !== agotadoB) return agotadoA - agotadoB;
-
-        const nuevoA = esCuponNuevo(cuponA) ? 1 : 0;
-        const nuevoB = esCuponNuevo(cuponB) ? 1 : 0;
-        if (nuevoA !== nuevoB) return nuevoB - nuevoA;
-
-        // Fuera del impulso de una hora no alteramos la agrupación normal por categoría.
-        return 0;
-      })
-      .forEach((tarjeta) => cuponesContainer.appendChild(tarjeta));
-  }
 
   todosWrapper.hidden = false;
   estadoCarga.textContent = "";
@@ -5384,17 +5325,6 @@ const pasosTutorial = [
     },
   },
   {
-    selector: "#tab-todos",
-    titulo: "Todos",
-    texto: "Esta es la vista principal. Aquí puedes consultar en un solo lugar los cupones disponibles de las diferentes secciones.",
-    icono: "▦",
-    preparar: async () => {
-      cerrarMenuMasFlotante?.();
-      tabTodos?.click();
-      await esperarTutorial(350);
-    },
-  },
-  {
     selector: "#tab-tienda",
     titulo: "Tienda",
     texto: "Aquí encontrarás los cupones generales que pueden aplicar en todo Mercado Libre, siempre de acuerdo con las condiciones y restricciones indicadas en cada cupón.",
@@ -5608,8 +5538,8 @@ function finalizarTutorialGuiado(completado = false, irATienda = false) {
   if (completado) localStorage.setItem(CLAVE_TUTORIAL_COMPLETADO, "1");
   if (typeof actualizarContadoresSecciones === "function") actualizarContadoresSecciones();
   if (irATienda) {
-    // Al terminar el tutorial regresamos a la vista principal: Todos.
-    tabTodos?.click();
+    // Al terminar el tutorial regresamos a Tienda.
+    tabTienda?.click();
     window.setTimeout(() => {
       document.querySelector(".selector-cupones-oscuro")?.scrollIntoView({
         behavior: "smooth",

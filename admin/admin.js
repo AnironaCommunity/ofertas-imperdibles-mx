@@ -41,7 +41,6 @@ const heroAdminPreviewImage = document.querySelector("#hero-admin-preview-image"
 const heroConfigMessage = document.querySelector("#hero-config-message");
 const heroBarName = document.querySelector("#hero-bar-name");
 const heroText = document.querySelector("#hero-text");
-const heroAllButtonName = document.querySelector("#hero-all-button-name");
 const heroStoreButtonName = document.querySelector("#hero-store-button-name");
 const couponStoreLabel = document.querySelector("#coupon-store-label");
 const couponStoreColor = document.querySelector("#coupon-store-color");
@@ -4018,7 +4017,6 @@ async function loadHeroConfig() {
     heroColorStart.value = config.color_inicio || "#e9cdff";
     heroColorEnd.value = config.color_fin || "#fae8fa";
     heroText.value = config.texto_descriptivo || "Cupones, promociones y novedades todos los días.";
-    heroAllButtonName.value = config.nombre_boton_todos || "Todos";
     heroStoreButtonName.value = config.nombre_boton_tienda || "Tienda";
     couponStoreLabel.value = config.nombre_tarjeta_tienda || "CUPÓN DE TIENDA";
     couponStoreColor.value = config.color_tarjeta_tienda || "#22c55e";
@@ -4087,7 +4085,6 @@ async function saveHeroConfig(event) {
         color_inicio: heroColorStart.value,
         color_fin: heroColorEnd.value,
         texto_descriptivo: heroText.value.trim(),
-        nombre_boton_todos: heroAllButtonName.value.trim(),
         nombre_boton_tienda: heroStoreButtonName.value.trim(),
         nombre_seccion_tienda: preservedHeroConfig.nombre_seccion_tienda || "Cupones de tienda",
         nombre_tarjeta_tienda: couponStoreLabel.value.trim(),

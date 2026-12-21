@@ -205,7 +205,6 @@
 
     const labels = {
       textoDescriptivo: config.texto_descriptivo || "Cupones, promociones y novedades todos los días.",
-      botonTodos: (config.nombre_boton_todos || "").trim() || "Todos",
       botonTienda: (config.nombre_boton_tienda || "").trim() || "Tienda",
       seccionTienda: config.nombre_seccion_tienda || "Cupones de tienda",
       tarjetaTienda: (config.nombre_tarjeta_tienda || "").trim() || "CUPÓN DE TIENDA",
@@ -227,14 +226,12 @@
     const heroDescription = document.querySelector("#hero-texto-descriptivo");
     heroDescription?.replaceChildren(labels.textoDescriptivo);
     if (heroDescription) heroDescription.hidden = false;
-    const nombreBotonTodos = document.querySelector("#nombre-boton-todos");
     const nombreBotonTienda = document.querySelector("#nombre-boton-tienda");
     const nombreBotonBancarios = document.querySelector("#nombre-boton-bancarios");
     const nombreBotonExclusivo = document.querySelector("#nombre-boton-exclusivo");
-    if (nombreBotonTodos) nombreBotonTodos.textContent = labels.botonTodos;
     if (nombreBotonTienda) nombreBotonTienda.textContent = labels.botonTienda;
-    if (nombreBotonBancarios) nombreBotonBancarios.textContent = labels.botonBancarios;
-    if (nombreBotonExclusivo) nombreBotonExclusivo.textContent = labels.botonExclusivo;
+    if (nombreBotonBancarios) nombreBotonBancarios.textContent = /^bancarios$/i.test(labels.botonBancarios) ? "Bancario" : labels.botonBancarios;
+    if (nombreBotonExclusivo) nombreBotonExclusivo.textContent = /^exclusivos$/i.test(labels.botonExclusivo) ? "Exclusivo" : labels.botonExclusivo;
     document.querySelector("#nombre-boton-comunidad")?.replaceChildren(labels.botonComunidad);
     document.querySelector("#descripcion-boton-comunidad")?.replaceChildren(labels.descripcionComunidad);
     document.querySelector("#nombre-seccion-comunidad")?.replaceChildren(labels.seccionComunidad);
