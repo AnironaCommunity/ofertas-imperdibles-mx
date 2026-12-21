@@ -1,5 +1,5 @@
 import { esOfertaImperdible } from '../lib/oferta-imperdible.js';
-import { renderizarOfertaImperdible } from './oferta-imperdible.js?v=5.36.0';
+import { renderizarOfertaImperdible } from './oferta-imperdible.js?v=5.37.0';
 import { prepararTarjetaLogotipo } from './tarjeta-logotipo.js';
 import { observarImportes } from './importes-adaptables.js';
 import { aplicarMarcaAguaCupon } from './marca-agua-cupon.js';

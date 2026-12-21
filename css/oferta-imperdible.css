@@ -1,32 +1,39 @@
-/* Sección independiente: altura móvil igual a la imagen amarilla y mitad en escritorio, sin afectar tarjetas existentes. */
+/* Carrusel independiente: controles interiores, móvil igual al amarillo y mitad en escritorio. */
 #oferta-imperdible{position:relative;width:100%;margin:0 0 14px;min-width:0;}
 #oferta-imperdible[hidden],#oferta-imperdible [hidden]{display:none!important;}
-.oferta-imperdible-tarjeta{box-sizing:border-box;display:grid;grid-template-columns:minmax(64px,22%) minmax(0,1fr);gap:10px;height:var(--oferta-banner-alto,100px);padding:5px;border:1px solid #e3e7e5;border-radius:10px;background:#fff;box-shadow:0 2px 8px #14232d0a;color:#25342f;text-decoration:none;overflow:hidden;container-type:size;}
-.oferta-imperdible-tarjeta:focus-visible{outline:3px solid #16894b;outline-offset:2px;}
-.oferta-imperdible-imagen{display:block;width:100%;height:100%;min-height:0;object-fit:contain;background:#fff;border-radius:6px;}
+.oferta-imperdible-contenido{position:relative;height:var(--oferta-banner-alto,100px);overflow:hidden;border-radius:10px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;}
+.oferta-imperdible-track{display:flex;width:100%;height:100%;will-change:transform;}
+.oferta-imperdible-tarjeta{box-sizing:border-box;flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(64px,22%) minmax(0,1fr);gap:10px;height:100%;padding:4px 5px;border:1px solid #e3e7e5;border-radius:10px;background:#fff;color:#25342f;text-decoration:none;overflow:hidden;container-type:size;}
+.oferta-imperdible-con-puntos .oferta-imperdible-tarjeta{padding-bottom:17px;}
+.oferta-imperdible-tarjeta:focus-visible{outline:3px solid #16894b;outline-offset:-3px;}
+.oferta-imperdible-imagen{display:block;width:100%;height:100%;min-height:0;object-fit:contain;background:#fff;border-radius:6px;pointer-events:none;-webkit-user-drag:none;}
 .oferta-imperdible-copy{display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0;min-height:0;font-family:Arial,sans-serif;}
-.oferta-imperdible-copy>*{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;line-height:1.1;}
+.oferta-imperdible-cabecera{display:flex;flex-direction:column;gap:0;min-width:0;}
+.oferta-imperdible-cabecera>*{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;line-height:1.05;}
 .oferta-imperdible-insignia{font-size:clamp(7px,12cqh,12px);font-weight:800;color:#a95800;letter-spacing:.03em;}
 .oferta-imperdible-titulo{font-size:clamp(10px,18cqh,18px);font-weight:700;color:#17231e;}
-.oferta-imperdible-informacion{font-size:clamp(8px,14cqh,14px);color:#59635e;}
-.oferta-imperdible-precio{font-size:clamp(12px,23cqh,24px);font-weight:800;color:#087c38;}
+.oferta-imperdible-informacion{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;overflow-wrap:anywhere;text-overflow:ellipsis;max-height:2.2em;margin:0;font-size:clamp(8px,13cqh,14px);line-height:1.1;color:#59635e;min-width:0;}
+.oferta-imperdible-pie{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0;min-width:0;}
+.oferta-imperdible-precio{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(12px,22cqh,24px);line-height:1.1;font-weight:800;color:#087c38;}
+.oferta-imperdible-accion{display:inline-block;flex:0 0 auto;padding:2px 6px;border-radius:6px;background:#ffe600;color:#171d19;font:700 clamp(8px,12cqh,12px)/1.1 Arial,sans-serif;white-space:nowrap;}
+.oferta-imperdible-tarjeta:hover{border-color:#b5cebf;}
 .oferta-imperdible-estado{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-/* Precio y llamada a la acción comparten fila para conservar la altura compacta. */
-.oferta-imperdible-pie{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0;}
-.oferta-imperdible-precio{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1;}
-.oferta-imperdible-accion{display:inline-block;flex:0 0 auto;padding:3px 7px;border-radius:6px;background:#ffe600;color:#171d19;font:700 clamp(8px,12cqh,12px)/1.1 Arial,sans-serif;white-space:nowrap;}
-.oferta-imperdible-tarjeta:hover{border-color:#b5cebf;box-shadow:0 3px 10px #14232d12;}
-@media(max-width:380px){.oferta-imperdible-accion{padding:3px 4px;font-size:8px;}.oferta-imperdible-pie{gap:4px;}}
-@media(min-width:760px){
- .oferta-imperdible-tarjeta{padding-top:2px;padding-bottom:2px;}
- .oferta-imperdible-copy{gap:0;}
- .oferta-imperdible-copy>*,.oferta-imperdible-precio{line-height:1;}
- .oferta-imperdible-accion{padding:2px 7px;font-size:clamp(7px,12cqh,12px);line-height:1;}
-}
-
-/* Puntos inferiores: la oferta activa se distingue con una barra azul. */
-.oferta-imperdible-puntos{display:flex;justify-content:center;align-items:center;gap:0;max-width:100%;overflow-x:auto;padding:0;margin:2px 0 0;}
-.oferta-imperdible-punto{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;min-width:22px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;}
+/* La fila de puntos es absoluta: no suma altura ni ocupa una fila debajo. */
+.oferta-imperdible-puntos{position:absolute;z-index:2;bottom:1px;left:50%;transform:translateX(-50%);display:flex;justify-content:safe center;align-items:center;gap:0;width:max-content;max-width:calc(100% - 16px);height:18px;overflow-x:auto;padding:0;margin:0;}
+.oferta-imperdible-punto{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:18px;min-width:22px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;}
 .oferta-imperdible-punto::before{content:"";display:block;width:5px;height:5px;border-radius:99px;background:#aec0dd;}
 .oferta-imperdible-punto[aria-current="true"]::before{width:16px;background:#365bea;}
 .oferta-imperdible-punto:focus-visible{outline:2px solid #365bea;outline-offset:-2px;border-radius:5px;}
+@media(max-width:380px){.oferta-imperdible-accion{padding:2px 4px;font-size:8px;}.oferta-imperdible-pie{gap:4px;}}
+@media(min-width:760px){
+ .oferta-imperdible-tarjeta{padding-top:2px;padding-bottom:2px;}
+ .oferta-imperdible-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:1px;align-content:center;}
+ .oferta-imperdible-cabecera{grid-column:1;grid-row:1;flex-direction:row;align-items:baseline;gap:7px;}
+ .oferta-imperdible-insignia{flex:0 0 auto;font-size:clamp(6.5px,12cqh,12px);}
+ .oferta-imperdible-titulo{font-size:clamp(9px,20cqh,18px);line-height:1;}
+ .oferta-imperdible-informacion{grid-column:1;grid-row:2;font-size:clamp(7.5px,13cqh,14px);line-height:1.05;max-height:2.1em;}
+ .oferta-imperdible-pie{grid-column:2;grid-row:1/span 2;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;}
+ .oferta-imperdible-precio{line-height:1;}
+ .oferta-imperdible-accion{padding:2px 7px;font-size:clamp(7px,12cqh,12px);line-height:1;}
+}
+@media(prefers-reduced-motion:reduce){.oferta-imperdible-track{transition:none!important;}}
