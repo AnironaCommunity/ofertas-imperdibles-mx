@@ -2622,3 +2622,11 @@
     text-overflow: clip !important;
   }
 }
+
+/* v5.38: PNG limpio; misma proporción visible que el JPG original. */
+.hero-redes.hero-redes-lista .hero-promo-compacto.hero-promo-imagen img.banner-cupones-limpio {
+  aspect-ratio:1019 / 228 !important;
+  height:auto !important;
+  object-fit:cover !important;
+  object-position:center !important;
+}
