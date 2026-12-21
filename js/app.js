@@ -1,3 +1,5 @@
+import { esOfertaImperdible } from '../lib/oferta-imperdible.js';
+import { renderizarOfertaImperdible } from './oferta-imperdible.js';
 import { prepararTarjetaLogotipo } from './tarjeta-logotipo.js';
 import { observarImportes } from './importes-adaptables.js';
 import { aplicarMarcaAguaCupon } from './marca-agua-cupon.js';
@@ -4420,7 +4422,8 @@ async function cargarPublicidad() {
     if (!respuesta.ok) throw new Error("No fue posible consultar la publicidad.");
 
     const datos = await respuesta.json();
-    todasLasPublicidades = Array.isArray(datos) ? datos : [];
+    renderizarOfertaImperdible(datos, registrarClicPublicidad);
+    todasLasPublicidades = (Array.isArray(datos) ? datos : []).filter(item => !esOfertaImperdible(item));
     renderizarBannersCupones();
     actualizarContadoresSecciones();
     revisarAvisosNovedades();

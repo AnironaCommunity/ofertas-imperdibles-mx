@@ -1,3 +1,4 @@
+import { esOfertaImperdible } from '../lib/oferta-imperdible.js';
 import { generarDetalleCupon, actualizarDetalleAutomatico } from '../lib/detalle-cupon.js';
 import { aplicarFondo } from '../js/fondo-cupones.js';
 import { normalizarFondo } from '../lib/fondo-cupones.js';
@@ -3510,7 +3511,7 @@ async function loadAds() {
   setMessage(adListMessage, "Cargando publicidad...");
 
   try {
-    ads = await api("/api/admin-publicidad");
+    ads = (await api("/api/admin-publicidad")).filter(item => !esOfertaImperdible(item));
     renderAds();
     renderBannersAdmin();
     renderBulkPrices();

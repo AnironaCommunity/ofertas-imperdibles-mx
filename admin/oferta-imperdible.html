@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oferta imperdible | Administrador</title><link rel="stylesheet" href="oferta-imperdible.css?v=5.33.0"><link rel="stylesheet" href="../css/oferta-imperdible.css?v=5.33.0"></head><body>
+<header><a href="index.html">← Volver al administrador</a><h1>Oferta imperdible</h1><p>Productos del banner superior, arriba de los filtros. El banner de imágenes al final se administra como antes.</p></header>
+<p id="mensaje" role="status" aria-live="polite"></p>
+<section id="acceso"><form id="login"><label>Contraseña de administrador<input id="clave" type="password" autocomplete="current-password" required></label><button>Entrar</button></form></section>
+<main id="editor" hidden><section class="panel"><h2 id="form-titulo">Nueva oferta</h2><form id="oferta-form"><fieldset id="campos"><input id="oferta-id" type="hidden">
+<label>Título del producto<input id="titulo" required placeholder="Bolsa porta herramientas de 17 pulgadas"></label>
+<label>Información del producto<textarea id="informacion" rows="3" required placeholder="Base impermeable y correa para hombro"></textarea></label>
+<label>Precio<input id="precio" required placeholder="$298.52" inputmode="decimal"></label>
+<label>Enlace del producto<input id="enlace" required type="url" placeholder="https://meli.la/..."></label>
+<label>Imagen del producto<input id="imagen" type="file" accept="image/png,image/jpeg,image/webp"></label><small>PNG, JPG o WebP. Al editar puedes conservar la imagen guardada dejando este campo vacío.</small><img id="imagen-preview" alt="Imagen del producto" hidden>
+<label>Orden<input id="orden" type="number" min="0" step="1" value="0" required></label><label class="check"><input id="activo" type="checkbox" checked> Mostrar oferta</label>
+<div class="acciones"><button id="guardar" type="submit">Guardar oferta</button><button id="nueva" type="button">Nueva oferta</button></div></fieldset></form></section>
+<section class="panel"><h2>Ofertas registradas</h2><p>Solo se muestran las ofertas activas y completas. Si hay varias, los visitantes podrán recorrerlas con las flechas. Los textos largos se abrevian para conservar la altura del banner.</p><button id="recargar" type="button">Actualizar lista</button><div id="lista"></div><button id="salir" type="button">Cerrar sesión</button></section></main><script type="module" src="oferta-imperdible.js?v=5.33.0"></script></body></html>
