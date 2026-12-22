@@ -1,3 +1,4 @@
+import { generarTextoResumen } from '../lib/resumen-cupones.js';
 import { esOfertaImperdible } from '../lib/oferta-imperdible.js';
 import { generarDetalleCupon, actualizarDetalleAutomatico } from '../lib/detalle-cupon.js';
 import { aplicarFondo } from '../js/fondo-cupones.js';
@@ -860,46 +861,7 @@ function shareMoneyText(value, bankStyle = false) {
 }
 
 function buildShareSummaryText(selectedCoupons, link, totalActive) {
-  const date = shareSummaryDate().toUpperCase();
-  const lines = [
-    `🔥 *CUPONES DISPONIBLES HOY | ${date}*`,
-    "",
-    "💰 *Ahorra en tus compras de Mercado Libre con los cupones disponibles de hoy.*",
-    "",
-    "Consulta, copia y canjea tu cupón aquí 👇",
-    link,
-    "",
-  ];
-
-  selectedCoupons.forEach((coupon) => {
-    const category = String(coupon?.categoria || "tienda").toLowerCase();
-    const isBank = category === "bancarios";
-    const discount = shareDiscountText(coupon);
-    const minimum = shareMoneyText(coupon.compra_minima, isBank);
-    const searchable = [
-      coupon?.titulo,
-      coupon?.detalle,
-      coupon?.descripcion,
-      coupon?.condiciones,
-      coupon?.etiqueta,
-      coupon?.tipo,
-    ].filter(Boolean).join(" ").toLowerCase();
-    const isMeliPlus = /meli\s*\+|meli\s*plus|mercado\s*puntos|nivel\s*6/.test(searchable);
-
-    if (isBank) {
-      const cap = shareMoneyText(coupon.ahorro_maximo, true);
-      lines.push(`💳 *${shareBankName(coupon)} · ${discount}* · Desde ${minimum}${cap && cap !== "Consultar" ? ` · Tope ${cap}` : ""}`);
-    } else {
-      lines.push(`🎟️ *${discount}* · Desde ${minimum}${isMeliPlus ? " · _Meli+_" : ""}`);
-    }
-  });
-
-  if (selectedCoupons.length < totalActive) {
-    lines.push("", `➕ Hay ${totalActive - selectedCoupons.length} cupones activos más disponibles en la página.`);
-  }
-
-  lines.push("", "💛 *Elige el cupón que más te convenga y ahorra en tu compra.*");
-  return lines.join("\n");
+  return generarTextoResumen(selectedCoupons, link);
 }
 
 function roundedRect(context, x, y, width, height, radius) {
