@@ -91,7 +91,13 @@ function prepararGestos(){
  },{passive:false});
  window.addEventListener('pointerup',event=>terminarGesto(event));
  window.addEventListener('pointercancel',event=>terminarGesto(event,true));
- tarjeta.addEventListener('lostpointercapture',event=>terminarGesto(event,true));
+ // La captura implícita de un toque comienza en el hijo pulsado (imagen/texto).
+ // Al transferirla al viewport, lostpointercapture del hijo burbujea hasta aquí.
+ // Solo una pérdida del propio viewport cancela el arrastre que controla.
+ tarjeta.addEventListener('lostpointercapture',event=>{
+  if(event.target!==tarjeta)return;
+  terminarGesto(event,true);
+ });
 }
 export function renderizarOfertaImperdible(items,registrar){
  seccion=document.getElementById('oferta-imperdible');if(!seccion)return;registrarActual=registrar;

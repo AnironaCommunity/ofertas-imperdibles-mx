@@ -1,4 +1,4 @@
-/* v5.41 — Cabecera principal fija en móvil y escritorio. */
+/* v5.42 — Cabecera principal fija en móvil y escritorio. */
 :root{--cabecera-fija-alto:73px;}
 .encabezado.encabezado-principal-fijo{
  position:sticky!important;top:0!important;left:auto!important;right:auto!important;
@@ -9,7 +9,7 @@
 /* El banner amarillo y su información permanecen en el flujo normal. */
 .cabecera-contenido-flujo{
  position:relative!important;top:auto!important;z-index:1;width:100%;box-sizing:border-box;
- padding:1px 14px 5px;background:#fff;
+ padding:14px 14px 5px;background:#fff;
 }
 .cabecera-contenido-flujo .hero-redes{position:relative!important;top:auto!important;margin-top:0!important;}
 html{scroll-padding-top:calc(var(--cabecera-fija-alto) + 14px)!important;}
@@ -19,4 +19,4 @@ html{scroll-padding-top:calc(var(--cabecera-fija-alto) + 14px)!important;}
 .cabecera-contenido-flujo,.contenedor{overflow-anchor:none;}
 @media(min-width:769px){.cabecera-contenido-flujo{padding-inline:max(22px,calc((100vw - 1120px) / 2));}}
 @media(max-width:700px){:root{--cabecera-fija-alto:59px;}}
-@media(max-width:480px){.cabecera-contenido-flujo{padding:1px 7px 4px;}}
+@media(max-width:480px){.cabecera-contenido-flujo{padding:12px 7px 4px;}}
