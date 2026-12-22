@@ -1,3 +1,4 @@
+import { descomponerPrecioOferta } from '../lib/precio-oferta.js';
 import {ofertasImperdibles,informacionOferta,enlaceOferta} from '../lib/oferta-imperdible.js';
 export const INTERVALO_OFERTA_IMPERDIBLE=3500;
 const DURACION_TRANSICION=240;
@@ -43,7 +44,10 @@ function crearTarjeta(item,activa){
  }
  const descripcion=document.createElement('span');descripcion.className='oferta-imperdible-informacion';descripcion.textContent=informacionOferta(item);descripcion.title=informacionOferta(item);
  const pie=document.createElement('div');pie.className='oferta-imperdible-pie';
- const precio=document.createElement('strong');precio.className='oferta-imperdible-precio';precio.textContent=String(item.precio_publicado||'');
+ const precio=document.createElement('strong');precio.className='oferta-imperdible-precio';precio.setAttribute('aria-label',String(item.precio_publicado||''));
+ const partes=descomponerPrecioOferta(item.precio_publicado);
+ const entero=document.createElement('span');entero.className='oferta-imperdible-precio-entero';entero.textContent=partes.entero;precio.append(entero);
+ if(partes.centavos){const centavos=document.createElement('sup');centavos.className='oferta-imperdible-precio-centavos';centavos.textContent=partes.centavos;precio.append(centavos);}
  const accion=document.createElement('span');accion.className='oferta-imperdible-accion';accion.textContent='Ir al producto';
  pie.append(precio,accion);copy.append(cabecera,descripcion,pie);link.append(img,copy);
  link.addEventListener('click',event=>{if(!activa||Date.now()<suprimirClickHasta&&event.detail!==0){event.preventDefault();return;}registrarActual?.(item.id);});return link;
