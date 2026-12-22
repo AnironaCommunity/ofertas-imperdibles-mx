@@ -1,7 +1,7 @@
-/* Altura compacta con mínimo legible: móvil 100 px y escritorio 80 px. */
+/* Altura compacta con mínimo legible: móvil 90 px y escritorio 70 px. */
 #oferta-imperdible{position:relative;width:100%;margin:0 0 14px;min-width:0;}
 #oferta-imperdible[hidden],#oferta-imperdible [hidden]{display:none!important;}
-.oferta-imperdible-contenido{position:relative;height:max(var(--oferta-banner-alto,100px),100px);overflow:hidden;border-radius:10px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;}
+.oferta-imperdible-contenido{position:relative;height:max(var(--oferta-banner-alto,100px),90px);overflow:hidden;border-radius:10px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;}
 .oferta-imperdible-track{display:flex;width:100%;height:100%;will-change:transform;}
 .oferta-imperdible-tarjeta{box-sizing:border-box;flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(64px,22%) minmax(0,1fr);gap:10px;height:100%;padding:4px 5px;border:1px solid #e3e7e5;border-radius:10px;background:#fff;color:#25342f;text-decoration:none;overflow:hidden;}
 .oferta-imperdible-con-puntos .oferta-imperdible-tarjeta{padding-bottom:17px;}
@@ -11,11 +11,11 @@
 .oferta-imperdible-cabecera{display:flex;flex-direction:column;gap:0;min-width:0;}
 .oferta-imperdible-cabecera>*{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;line-height:1.05;}
 .oferta-imperdible-insignia{font-size:9px;font-weight:800;color:#a95800;letter-spacing:.03em;}
-.oferta-imperdible-titulo{font-size:14px;font-weight:700;color:#17231e;}
-.oferta-imperdible-informacion{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;overflow-wrap:anywhere;text-overflow:ellipsis;max-height:2.3em;margin:0;font-size:12px;line-height:1.15;color:#465149;min-width:0;}
+.oferta-imperdible-titulo{font-size:12px;font-weight:700;color:#17231e;}
+.oferta-imperdible-informacion{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;overflow-wrap:anywhere;text-overflow:ellipsis;max-height:2.4em;margin:0;font-size:10px;line-height:1.2;color:#465149;min-width:0;}
 .oferta-imperdible-pie{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0;min-width:0;}
-.oferta-imperdible-precio{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px;line-height:1.1;font-weight:800;color:#087c38;}
-.oferta-imperdible-accion{display:inline-block;flex:0 0 auto;padding:2px 6px;border-radius:6px;background:#ffe600;color:#171d19;font:700 11px/1.1 Arial,sans-serif;white-space:nowrap;}
+.oferta-imperdible-precio{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;line-height:1.1;font-weight:800;color:#087c38;}
+.oferta-imperdible-accion{display:inline-block;flex:0 0 auto;padding:2px 6px;border-radius:6px;background:#ffe600;color:#171d19;font:700 10px/1.1 Arial,sans-serif;white-space:nowrap;}
 .oferta-imperdible-tarjeta:hover{border-color:#b5cebf;}
 .oferta-imperdible-estado{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 /* La fila de puntos es absoluta: no suma altura ni ocupa una fila debajo. */
@@ -26,15 +26,15 @@
 .oferta-imperdible-punto:focus-visible{outline:2px solid #365bea;outline-offset:-2px;border-radius:5px;}
 @media(max-width:380px){.oferta-imperdible-accion{padding:2px 4px;font-size:10px;}.oferta-imperdible-pie{gap:4px;}}
 @media(min-width:760px){
- .oferta-imperdible-contenido{height:max(var(--oferta-banner-alto,100px),80px);}
+ .oferta-imperdible-contenido{height:max(var(--oferta-banner-alto,100px),70px);}
  .oferta-imperdible-tarjeta{padding-top:2px;padding-bottom:2px;}
  .oferta-imperdible-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:1px;align-content:center;}
  .oferta-imperdible-cabecera{grid-column:1;grid-row:1;flex-direction:row;align-items:baseline;gap:7px;}
  .oferta-imperdible-insignia{flex:0 0 auto;font-size:10px;}
- .oferta-imperdible-titulo{font-size:16px;line-height:1.1;}
- .oferta-imperdible-informacion{grid-column:1;grid-row:2;font-size:14px;line-height:1.15;max-height:2.3em;}
+ .oferta-imperdible-titulo{font-size:14px;line-height:1.1;}
+ .oferta-imperdible-informacion{grid-column:1;grid-row:2;font-size:12px;line-height:1.2;max-height:2.4em;}
  .oferta-imperdible-pie{grid-column:2;grid-row:1/span 2;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;}
- .oferta-imperdible-precio{font-size:22px;line-height:1.1;}
- .oferta-imperdible-accion{padding:2px 7px;font-size:12px;line-height:1.1;}
+ .oferta-imperdible-precio{font-size:20px;line-height:1.1;}
+ .oferta-imperdible-accion{padding:2px 7px;font-size:11px;line-height:1.1;}
 }
 @media(prefers-reduced-motion:reduce){.oferta-imperdible-track{transition:none!important;}}
